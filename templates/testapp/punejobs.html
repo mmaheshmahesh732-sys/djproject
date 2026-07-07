@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <!--Bootstrap CSS - this is imp--> 
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'css/demodjproject.css' %}">
+    <title>Hyderabad Jobs</title>
+    
+      /* add this style for effects */
+    <style>
+      /* Table row hover effect */
+      table tbody tr:hover {
+        background-color: yellow;  
+        color:black;               /* Text wouldbe white in hover  */
+        cursor: pointer;            /* Hand symbol vastadi */
+      }
+      
+      /*  color for the Table header  */
+      table thead th {
+        background-color:blue;     /* Dark grey */
+        color:white;
+        padding: 20px;
+      }
+      
+      /*  padding for the Table cells */
+      table td {
+        padding: 20px;
+        border: 1px solid red;
+      }
+    </style>
+  </head>
+  <body>
+    <div align="center" style="background:red; color:black; margin-top: 10px; margin-bottom: 10px; border-radius: 10px; width: 100%;">
+        <h1 >Pune Jobs Information...</h1>
+      </div>
+    
+    <img src="{% static 'images/p1.jpg' %}" alt="" height="220px" width="30%" style="border: 3px solid black;">
+    <img src="{% static 'images/p2.jpg' %}" alt="" height="220px" width="30%" style="border: 3px solid black;">
+    <img src="{% static 'images/p3.jpg' %}" alt="" height="220px" width="30%" style="border: 3px solid black;">
+    <hr>
+    
+    {% if jobs_list %}
+    <!--table-bordered = lines come--> 
+    <table class="table table-bordered table-hover" style="background: red; color: black; padding: 20px;">
+      <thead style="background: black; color:white;">
+        <tr>
+          <th>Date</th>
+          <th>Company</th>
+          <th>Title</th>
+          <th>Eligibility</th>
+          <th>Address</th>
+          <th>Email</th>
+          <th>Phone Number</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in jobs_list %}
+        <tr>
+          <td>{{ job.date }}</td>
+          <td>{{ job.company }}</td>
+          <td>{{ job.title }}</td>
+          <td>{{ job.eligibility }}</td>
+          <td>{{ job.address }}</td>
+          <td>{{ job.email }}</td>
+          <td>{{ job.phonenumber }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p>No Jobs Found in Pune</p>
+    {% endif %}
+    <a href="/" class="btn btn-primary">Back to Home</a>
+  </body>
+</html>
